@@ -2,7 +2,14 @@ describe('TAB navigation', () => {
   beforeEach(() => {
     cy.setCookie('cookieConsent', 'accepted')
     cy.visit('/')
-    cy.get('[aria-label="Open messenger"]').click()
+    cy.get('table').should('be.visible')
+    // Press TAB 20 times to reach the open messenger button
+    Cypress._.times(20, () => {
+      cy.pressTAB()
+    })
+    cy.get('[aria-label="Open messenger"]')
+      .should('be.focused')
+    cy.pressSPACE()
   })
 
   it('navigates through the messenger using the TAB key', () => {
@@ -20,12 +27,12 @@ describe('TAB navigation', () => {
     cy.pressTAB()
     cy.contains('button', 'Send')
       .should('be.focused')
-      .click()
+    cy.pressSPACE()
     cy.contains('Your message has been sent.').should('be.visible')
     cy.pressTAB()
     cy.get('button[aria-label="Close messenger"]')
       .should('be.focused')
-      .click()
+    cy.pressSPACE()
     cy.get('button[aria-label="Open messenger"]').should('be.visible')
   })
 })
